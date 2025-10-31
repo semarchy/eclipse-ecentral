@@ -24,3 +24,8 @@
   <mavenMappings namePattern="org\.apache\.batik\.([^.]+)$" groupId="org.apache.xmlgraphics" artifactId="batik-$1" versionPattern="([^.]+)\.([^.]+)\.0(?:\..*)?" versionTemplate="$1.$2"/>
   <mavenMappings namePattern="org\.apache\.xmlgraphics$" groupId="org.apache.xmlgraphics" artifactId="xmlgraphics-commons" versionPattern="([^.]+)\.([^.]+)\.0(?:\..*)?" versionTemplate="$1.$2"/>
   <mavenMappings namePattern="([^.]+\.[^.]+)\.([^.]+$)" groupId="$1" artifactId="$2"/>
+  <mavenMappings namePattern="(bcpg|bcpkix|bcprov|bcutil)" groupId="org.bouncycastle" artifactId="$1-jdk18on"/>
+  <mavenMappings namePattern="com.google.protobuf" groupId="com.google.protobuf" artifactId="protobuf-java"/>
+  <mavenMappings namePattern="org.apache.commons.io" groupId="commons-io" artifactId="commons-io"/>
+  <mavenMappings namePattern="org.apache.xalan" groupId="xalan" artifactId="xalan"/>
+ 

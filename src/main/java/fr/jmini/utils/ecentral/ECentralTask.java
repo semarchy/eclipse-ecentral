@@ -7,7 +7,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
-import java.io.StringWriter;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -17,11 +16,14 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -33,6 +35,7 @@ import com.google.gson.reflect.TypeToken;
 import aQute.bnd.build.Workspace;
 import aQute.bnd.repository.p2.provider.P2Repository;
 import aQute.bnd.version.Version;
+import fr.jmini.utils.ecentral.MavenResolver.UnresolvedMavenArtifactException;
 import fr.jmini.utils.mvnutils.Algorithm;
 import fr.jmini.utils.mvnutils.Maven;
 import fr.jmini.utils.mvnutils.MavenArtifact;
@@ -52,24 +55,22 @@ public class ECentralTask {
         this.input = input;
     }
 
-    public void run() {
+    public void run(boolean handleUnprocessed) {
         try {
             Files.createDirectories(getDataFolder());
-            runInternal();
+            runInternal(handleUnprocessed);
         } catch (Exception e) {
             throw new RuntimeException("Could not run", e);
         }
     }
 
-    private void runInternal() throws Exception {
+    private void runInternal(boolean handleUnprocessed) throws Exception {
         boolean ignoreExistingData = Objects.equals(System.getProperty("ignoreExistingData"), "true");
         if (ignoreExistingData || !Files.exists(getBndOutputFile())) {
             runBnd();
         }
 
-        if (ignoreExistingData || !Files.exists(getMavenArtifactsFile())) {
-            createMavenArtifacts();
-        }
+        createMavenArtifacts(handleUnprocessed);
 
         createMavenBomFile();
     }
@@ -123,11 +124,18 @@ public class ECentralTask {
         });
     }
 
-    private void createMavenArtifacts() throws Exception {
+    private void createMavenArtifacts(boolean isRetry) throws Exception {
         Map<MavenArtifact, MavenArtifact> artifacts = new LinkedHashMap<>();
         List<BndEntry> entries = parseBndOutput();
 
         List<MavenMapping> mavenMappings = readMavenMappings();
+
+        Set<Path> unprocessedEntries = new HashSet<>();
+        if (isRetry && Files.exists(getUnprocessedFile())) {
+            Files.readAllLines(getUnprocessedFile())
+                    .stream()
+                    .forEach(line -> unprocessedEntries.add(Paths.get(line)));
+        }
 
         try (P2Repository p2Repo = new P2Repository();
                 Workspace w = new Workspace(new File("").getAbsoluteFile())) {
@@ -137,49 +145,102 @@ public class ECentralTask {
 
             entries.stream()
                     .forEach(e -> {
+
                         try {
                             File file = p2Repo.get(e.getSymbolicName(), p2Repo.versions(e.getSymbolicName())
                                     .last(), null);
+                            if (isRetry && !unprocessedEntries.contains(file.toPath())) {
+                                // in retry mode, we only process unprocessed entries
+                                return;
+                            }
+
+                            System.out.println("Processing file " + file.getAbsolutePath());
                             MavenArtifact artifact = mavenResolver.resolvePotential(e, file);
+
+                            AtomicBoolean found = new AtomicBoolean(false);
                             if (artifact != null && checkArtifactInMavenCentral(artifact)) {
                                 addArtifact(artifact, artifacts);
+                                unprocessedEntries.remove(file.toPath());
+                                found.set(true);
                             } else {
-                                artifact = mavenResolver.resolve(file.toPath());
+                                try {
+                                    artifact = mavenResolver.resolve(file.toPath());
+                                } catch (UnresolvedMavenArtifactException ex) {
+                                    // ignore
+                                }
 
                                 if (artifact != null) {
                                     addArtifact(artifact, artifacts);
+                                    unprocessedEntries.remove(file.toPath());
+                                    found.set(true);
                                 } else {
 
                                     toMavenArtifact(e, mavenMappings).ifPresent(a -> {
 
                                         if (checkArtifactInMavenCentral(a)) {
                                             addArtifact(a, artifacts);
+                                            unprocessedEntries.remove(file.toPath());
+                                            found.set(true);
+                                        } else if (a.getVersion()
+                                                .endsWith(".0")) {
+                                            MavenArtifact modified = new MavenArtifact(a.getGroupId(), a.getArtifactId(), a.getVersion()
+                                                    .substring(0, a.getVersion()
+                                                            .length() - 2), a.getClassifier());
+                                            if (checkArtifactInMavenCentral(modified)) {
+                                                addArtifact(modified, artifacts);
+                                                unprocessedEntries.remove(file.toPath());
+                                                found.set(true);
+                                            }
                                         }
                                     });
                                 }
                             }
+
+                            if (found.get()) {
+                                System.out.println("Found");
+                            } else {
+                                unprocessedEntries.add(file.toPath());
+                                System.out.println("Not Found");
+                            }
+
                         } catch (Exception ex) {
                             throw new IllegalStateException(ex);
                         }
+
                     });
-
         }
-        writeArtifactsToFile(getMavenArtifactsFile(), new ArrayList<>(artifacts.values()));
+        if (!artifacts.isEmpty()) {
+            writeArtifactsToFile(getMavenArtifactsFile(), new ArrayList<>(artifacts.values()));
+        }
+
+        Files.writeString(getUnprocessedFile(),
+                unprocessedEntries.stream()
+                        .map(Path::toString)
+                        .sorted()
+                        .collect(Collectors.joining("\n")),
+                StandardCharsets.UTF_8);
     }
 
-    private void writBndOutputToFile(Path path, List<BndEntry> entries) {
-        try (StringWriter writer = new StringWriter()) {
-            entries.forEach(e -> writer.append(e.getSymbolicName())
-                    .append("\t[")
-                    .append(e.getVersions()
-                            .get(e.getVersions()
-                                    .size() - 1))
-                    .append("]\n"));
-            Files.writeString(path, writer.toString(), StandardCharsets.UTF_8);
-        } catch (Exception e) {
-            throw new IllegalStateException(e);
-        }
+    /**
+     * @return
+     */
+    private Path getUnprocessedFile() {
+        return getDataFolder().resolve("unprocessed.txt");
     }
+
+    //    private void writBndOutputToFile(Path path, List<BndEntry> entries) {
+    //        try (StringWriter writer = new StringWriter()) {
+    //            entries.forEach(e -> writer.append(e.getSymbolicName())
+    //                    .append("\t[")
+    //                    .append(e.getVersions()
+    //                            .get(e.getVersions()
+    //                                    .size() - 1))
+    //                    .append("]\n"));
+    //            Files.writeString(path, writer.toString(), StandardCharsets.UTF_8);
+    //        } catch (Exception e) {
+    //            throw new IllegalStateException(e);
+    //        }
+    //    }
 
     static List<MavenMapping> readMavenMappings() throws IOException {
         try (InputStream resource = ECentralTask.class.getResourceAsStream("/mavenMappings.txt")) {
@@ -394,7 +455,15 @@ public class ECentralTask {
         Gson gson = new GsonBuilder()
                 .setPrettyPrinting()
                 .create();
-        Files.writeString(file, gson.toJson(artifacts), StandardCharsets.UTF_8);
+        List<MavenArtifact> currennt = new ArrayList<>();
+        if (Files.exists(file)) {
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            currennt.addAll(gson.fromJson(content, TYPE_TOKEN.getType()));
+        }
+
+        currennt.addAll(artifacts);
+
+        Files.writeString(file, gson.toJson(currennt), StandardCharsets.UTF_8);
     }
 
     private List<MavenArtifact> parseArtifactsFile(Path file) throws IOException {

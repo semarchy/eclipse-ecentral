@@ -27,6 +27,18 @@ import kong.unirest.json.JSONObject;
  */
 public class MavenResolver {
 
+    public static class UnresolvedMavenArtifactException extends Exception {
+        Path path;
+
+        UnresolvedMavenArtifactException(Path path, Throwable cause) {
+            super("Could not resolve maven artifact for path: " + path, cause);
+        }
+
+        Path getPath() {
+            return path;
+        }
+    }
+
     private static final String SUFFIX = "pom.xml";
     private static final String PREFIX = "META-INF/maven/";
 
@@ -61,11 +73,13 @@ public class MavenResolver {
         }
     }
 
-    public MavenArtifact resolve(Path path) {
+    public MavenArtifact resolve(Path path) throws Exception {
+        Exception lastException = null;
         for (int i = 0; i < 10; i++) {
             try {
                 return doResolve(path);
-            } catch (IllegalStateException e) {
+            } catch (Exception e) {
+                lastException = e;
                 //maven central can blacklist, so we need some throttling
                 try {
                     TimeUnit.SECONDS.sleep(1 + i * i);
@@ -74,11 +88,11 @@ public class MavenResolver {
                     Thread.currentThread()
                             .interrupt();
                 }
-            } catch (Exception e) {
-                throw new IllegalStateException(e);
             }
         }
-        System.err.println("Exception while checking " + path);
+        if (lastException != null) {
+            throw lastException;
+        }
 
         return null;
     }
@@ -100,44 +114,48 @@ public class MavenResolver {
                 .get("https://search.maven.org/solrsearch/select")
                 .queryString("q", "1:" + sha1Hash)
                 .queryString("wt", "json");
-        HttpResponse<JsonNode> httpresponse = request.asJson();
-        if (httpresponse.getStatus() == 403) {
-            throw new IllegalStateException();
-        }
+        try {
+            HttpResponse<JsonNode> httpresponse = request.asJson();
+            if (httpresponse.getStatus() == 403) {
+                throw new UnresolvedMavenArtifactException(path, null);
+            }
 
-        JSONObject node = httpresponse
-                .getBody()
-                .getObject();
-        if (node.has("response")) {
-            JSONObject response = node.getJSONObject("response");
-            if (response.has("numFound") && response.getInt("numFound") > 0) {
+            JSONObject node = httpresponse
+                    .getBody()
+                    .getObject();
+            if (node.has("response")) {
+                JSONObject response = node.getJSONObject("response");
+                if (response.has("numFound") && response.getInt("numFound") > 0) {
 
-                JSONArray array = response.getJSONArray("docs");
-                long timestamp = Long.MAX_VALUE;
-                String groupId = null;
-                JSONObject coordinates = null;
-                for (int i = 0; i < array.length(); i++) {
-                    JSONObject o = array.getJSONObject(i);
-                    long t = o.getLong("timestamp");
-                    String g = o.getString("g");
-                    if (g.equals(groupId)) {
-                        //multiple artifacts in same group, we keep the most recent
-                        if (t > timestamp) {
-                            coordinates = o;
-                        }
-                    } else {
-                        //multiple artifacts in multiple group, we keep the first
-                        if (t < timestamp) {
-                            groupId = g;
-                            timestamp = t;
-                            coordinates = o;
+                    JSONArray array = response.getJSONArray("docs");
+                    long timestamp = Long.MAX_VALUE;
+                    String groupId = null;
+                    JSONObject coordinates = null;
+                    for (int i = 0; i < array.length(); i++) {
+                        JSONObject o = array.getJSONObject(i);
+                        long t = o.getLong("timestamp");
+                        String g = o.getString("g");
+                        if (g.equals(groupId)) {
+                            //multiple artifacts in same group, we keep the most recent
+                            if (t > timestamp) {
+                                coordinates = o;
+                            }
+                        } else {
+                            //multiple artifacts in multiple group, we keep the first
+                            if (t < timestamp) {
+                                groupId = g;
+                                timestamp = t;
+                                coordinates = o;
+                            }
                         }
                     }
+                    return new MavenArtifact(coordinates.getString("g"), coordinates.getString("a"), coordinates.getString("v"));
                 }
-                return new MavenArtifact(coordinates.getString("g"), coordinates.getString("a"), coordinates.getString("v"));
             }
-        }
 
+        } catch (Exception ex) {
+            throw new UnresolvedMavenArtifactException(path, ex);
+        }
         return null;
 
     }

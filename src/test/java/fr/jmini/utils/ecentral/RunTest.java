@@ -11,13 +11,29 @@ import org.junit.jupiter.api.Test;
  * This test class run the code for different update sites.
  */
 class RunTest {
+
+    @Test
+    void run_2025_09() throws Exception {
+        Input input = new Input()
+                .withReleaseName("2025-09")
+                .withArtifactId("eclipse-full-dependencies");
+        ECentralTask task = new ECentralTask(input);
+        task.run(true);
+        String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
+
+        assertThatJson(mavenArtifacts).isArray()
+                .size()
+                .isEqualTo(task.parseBndOutput()
+                        .size());
+    }
+
     @Test
     void run_2025_03() throws Exception {
         Input input = new Input()
                 .withReleaseName("2025-03")
                 .withArtifactId("eclipse-full-dependencies");
         ECentralTask task = new ECentralTask(input);
-        task.run();
+        task.run(false);
         String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
 
         assertThatJson(mavenArtifacts).isArray()
@@ -32,7 +48,7 @@ class RunTest {
                 .withReleaseName("2024-12")
                 .withArtifactId("eclipse-full-dependencies");
         ECentralTask task = new ECentralTask(input);
-        task.run();
+        task.run(false);
         String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
 
         assertThatJson(mavenArtifacts).isArray()
@@ -47,7 +63,7 @@ class RunTest {
                 .withReleaseName("2024-09")
                 .withArtifactId("eclipse-full-dependencies");
         ECentralTask task = new ECentralTask(input);
-        task.run();
+        task.run(false);
         String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
 
         assertThatJson(mavenArtifacts).isArray()
@@ -62,7 +78,7 @@ class RunTest {
                 .withReleaseName("2024-06")
                 .withArtifactId("eclipse-full-dependencies");
         ECentralTask task = new ECentralTask(input);
-        task.run();
+        task.run(false);
         String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
 
         assertThatJson(mavenArtifacts).isArray()
@@ -77,7 +93,7 @@ class RunTest {
                 .withReleaseName("2024-03")
                 .withArtifactId("eclipse-full-dependencies");
         ECentralTask task = new ECentralTask(input);
-        task.run();
+        task.run(false);
         String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
 
         assertThatJson(mavenArtifacts).isArray()
@@ -92,7 +108,7 @@ class RunTest {
                 .withReleaseName("2023-12")
                 .withArtifactId("eclipse-full-dependencies");
         ECentralTask task = new ECentralTask(input);
-        task.run();
+        task.run(false);
         String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
 
         assertThatJson(mavenArtifacts).isArray()
@@ -107,7 +123,7 @@ class RunTest {
                 .withReleaseName("2023-09")
                 .withArtifactId("eclipse-full-dependencies");
         ECentralTask task = new ECentralTask(input);
-        task.run();
+        task.run(false);
         String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
 
         assertThatJson(mavenArtifacts).isArray()
@@ -122,7 +138,7 @@ class RunTest {
                 .withReleaseName("2023-06")
                 .withArtifactId("eclipse-full-dependencies");
         ECentralTask task = new ECentralTask(input);
-        task.run();
+        task.run(false);
         String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
 
         assertThatJson(mavenArtifacts).isArray()
@@ -137,7 +153,7 @@ class RunTest {
                 .withReleaseName("2023-03")
                 .withArtifactId("eclipse-full-dependencies");
         ECentralTask task = new ECentralTask(input);
-        task.run();
+        task.run(false);
         String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
 
         assertThatJson(mavenArtifacts).isArray()
@@ -152,7 +168,7 @@ class RunTest {
                 .withReleaseName("2022-09")
                 .withArtifactId("eclipse-full-dependencies");
         ECentralTask task = new ECentralTask(input);
-        task.run();
+        task.run(false);
         String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
 
         assertThatJson(mavenArtifacts).isArray()
@@ -168,7 +184,7 @@ class RunTest {
                 .withReleaseVersion("4.25")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.25/");
         ECentralTask task = new ECentralTask(input);
-        task.run();
+        task.run(false);
         String mavenArtifacts = Files.readString(task.getMavenArtifactsFile(), StandardCharsets.UTF_8);
 
         assertThatJson(mavenArtifacts).isArray()
@@ -183,7 +199,7 @@ class RunTest {
                 .withReleaseName("2022-06")
                 .withReleaseVersion("4.24")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.24/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -192,7 +208,7 @@ class RunTest {
                 .withReleaseName("2022-03")
                 .withReleaseVersion("4.23")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.23/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -201,7 +217,7 @@ class RunTest {
                 .withReleaseName("2021-12")
                 .withReleaseVersion("4.22")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.22/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -210,7 +226,7 @@ class RunTest {
                 .withReleaseName("2021-09")
                 .withReleaseVersion("4.21")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.21/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -219,7 +235,7 @@ class RunTest {
                 .withReleaseName("2021-06")
                 .withReleaseVersion("4.20")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.20/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -228,7 +244,7 @@ class RunTest {
                 .withReleaseName("2021-03")
                 .withReleaseVersion("4.19")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.19/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -237,7 +253,7 @@ class RunTest {
                 .withReleaseName("2020-12")
                 .withReleaseVersion("4.18")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.18/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -246,7 +262,7 @@ class RunTest {
                 .withReleaseName("2020-09")
                 .withReleaseVersion("4.17")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.17/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -255,7 +271,7 @@ class RunTest {
                 .withReleaseName("2020-06")
                 .withReleaseVersion("4.16")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.16/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -264,7 +280,7 @@ class RunTest {
                 .withReleaseName("2020-03")
                 .withReleaseVersion("4.15")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.15/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     // tag::4_14_test[]
@@ -274,7 +290,7 @@ class RunTest {
                 .withReleaseName("2019-12")
                 .withReleaseVersion("4.14")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.14/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
     // end::4_14_test[]
 
@@ -284,7 +300,7 @@ class RunTest {
                 .withReleaseName("2019-09")
                 .withReleaseVersion("4.13")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.13/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -293,7 +309,7 @@ class RunTest {
                 .withReleaseName("2019-06")
                 .withReleaseVersion("4.12")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.12/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -302,7 +318,7 @@ class RunTest {
                 .withReleaseName("2019-03")
                 .withReleaseVersion("4.11")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.11/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -311,7 +327,7 @@ class RunTest {
                 .withReleaseName("2018-12")
                 .withReleaseVersion("4.10")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.10/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -320,7 +336,7 @@ class RunTest {
                 .withReleaseName("2018-09")
                 .withReleaseVersion("4.9")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.9/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -329,7 +345,7 @@ class RunTest {
                 .withReleaseName("Photon")
                 .withReleaseVersion("4.8")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.8/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -338,7 +354,7 @@ class RunTest {
                 .withReleaseName("Oxygen")
                 .withReleaseVersion("4.7")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.7/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 
     @Test
@@ -347,6 +363,6 @@ class RunTest {
                 .withReleaseName("Neon")
                 .withReleaseVersion("4.6")
                 .withUpdateSite("https://download.eclipse.org/eclipse/updates/4.6/");
-        new ECentralTask(input).run();
+        new ECentralTask(input).run(false);
     }
 }

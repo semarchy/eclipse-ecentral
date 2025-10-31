@@ -20,7 +20,7 @@ import kong.unirest.Unirest;
 class MavenResolverTest {
 
     @Test
-    void testResolveJakartaAnnotation() throws IOException {
+    void testResolveJakartaAnnotation() throws Exception {
         MavenArtifact jakartaAnnotationArtifact = new MavenArtifact("jakarta.annotation", "jakarta.annotation-api", "2.1.1");
 
         String urlInMavenCentral = Maven.jarMavenCentralUrl(jakartaAnnotationArtifact);
@@ -36,7 +36,7 @@ class MavenResolverTest {
     }
 
     @Test
-    void testResolveApacheHttpCore() throws IOException {
+    void testResolveApacheHttpCore() throws Exception {
         MavenArtifact jartifact = new MavenArtifact("org.apache.httpcomponents", "httpcore-osgi", "4.4.16");
 
         String urlInMavenCentral = Maven.jarMavenCentralUrl(jartifact);

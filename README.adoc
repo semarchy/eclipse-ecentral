@@ -38,3 +38,10 @@ You can also contact me on Twitter: link:https://twitter.com/{twitter-handle}[@{
 
 link:{license}[{license-name}]
 //end::license-section[]
+
+== How To Create a BOM
+* edit RunTest.java
+* add a test case to for an eclipse release
+* run this single Test (it is a long process)
+    * it will generate the bpm file into repo/fr/jmini/ecentral/eclipse-full-dependencies
+    * the list of the TP bundles which could not be found into maven central are listed into data/<release>/unprocessedfile.txt
