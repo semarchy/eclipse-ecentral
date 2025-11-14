@@ -2148,5 +2148,1230 @@
     "groupId": "org.apache.httpcomponents.client5",
     "artifactId": "httpclient5",
     "version": "5.5"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.app",
+    "version": "1.7.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.bidi",
+    "version": "1.5.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.common",
+    "version": "3.20.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.concurrent",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.console",
+    "version": "1.4.1100"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.console.ssh",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.frameworkadmin",
+    "version": "2.3.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.http.jetty",
+    "version": "3.9.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.http.registry",
+    "version": "1.4.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.http.servlet",
+    "version": "1.8.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.jsp.jasper",
+    "version": "1.2.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.jsp.jasper.registry",
+    "version": "1.3.300"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.cocoa.macosx.aarch64",
+    "version": "1.2.1400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.cocoa.macosx.x86_64",
+    "version": "1.2.1400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.gtk.linux.aarch64",
+    "version": "1.2.1500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.gtk.linux.ppc64le",
+    "version": "1.2.1500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.gtk.linux.riscv64",
+    "version": "1.2.1500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.gtk.linux.x86_64",
+    "version": "1.2.1500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.win32.win32.aarch64",
+    "version": "1.2.1400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.win32.win32.x86_64",
+    "version": "1.2.1400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.metatype",
+    "version": "1.6.900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.artifact.repository",
+    "version": "1.5.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.director",
+    "version": "2.6.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.director.app",
+    "version": "1.3.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.directorywatcher",
+    "version": "1.4.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.discovery",
+    "version": "1.3.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.engine",
+    "version": "2.10.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.extensionlocation",
+    "version": "1.5.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.garbagecollector",
+    "version": "1.3.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.installer",
+    "version": "1.4.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.metadata",
+    "version": "2.9.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.metadata.repository",
+    "version": "1.5.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.operations",
+    "version": "2.7.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.publisher",
+    "version": "1.9.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.publisher.eclipse",
+    "version": "1.6.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.reconciler.dropins",
+    "version": "1.5.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.repository",
+    "version": "2.9.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.repository.tools",
+    "version": "2.4.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.touchpoint.eclipse",
+    "version": "2.4.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.touchpoint.natives",
+    "version": "1.5.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.ui",
+    "version": "2.8.900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.ui.importexport",
+    "version": "1.4.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.updatechecker",
+    "version": "1.4.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.updatesite",
+    "version": "1.3.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.preferences",
+    "version": "3.12.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.region",
+    "version": "1.5.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.registry",
+    "version": "3.12.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.security",
+    "version": "1.4.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.security.ui",
+    "version": "1.4.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.servletbridge",
+    "version": "1.7.300"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.simpleconfigurator",
+    "version": "1.5.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.simpleconfigurator.manipulator",
+    "version": "2.3.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.slf4j",
+    "version": "1.0.100"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.transforms.hook",
+    "version": "1.4.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.transforms.xslt",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.useradmin",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.weaving.caching",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.weaving.caching.j9",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.weaving.hook",
+    "version": "1.4.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.browser",
+    "version": "3.8.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.cheatsheets",
+    "version": "3.8.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.console",
+    "version": "3.14.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.editors",
+    "version": "3.20.100"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.externaltools",
+    "version": "3.6.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.forms",
+    "version": "3.13.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.genericeditor",
+    "version": "1.3.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.ide",
+    "version": "3.22.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.ide.application",
+    "version": "1.5.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.intro",
+    "version": "3.7.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.intro.quicklinks",
+    "version": "1.2.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.intro.universal",
+    "version": "3.5.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.navigator",
+    "version": "3.13.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.navigator.resources",
+    "version": "3.9.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.net",
+    "version": "1.5.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.themes",
+    "version": "1.2.2900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.views",
+    "version": "3.12.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.views.log",
+    "version": "1.4.900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.workbench",
+    "version": "3.136.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.workbench.texteditor",
+    "version": "3.19.300"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui",
+    "version": "3.207.300"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ant.core",
+    "version": "3.7.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ant.launching",
+    "version": "1.4.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ant.ui",
+    "version": "3.10.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.compare",
+    "version": "3.11.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.compare.core",
+    "version": "3.8.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.compare.win32",
+    "version": "1.3.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.core.contenttype",
+    "version": "3.9.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.core.databinding",
+    "version": "1.13.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.core.expressions",
+    "version": "3.9.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.core.externaltools",
+    "version": "1.3.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.core.filesystem",
+    "version": "1.11.300"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.core.jobs",
+    "version": "3.15.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.core.net",
+    "version": "1.5.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.core.resources",
+    "version": "3.23.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.core.runtime",
+    "version": "3.34.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.core.variables",
+    "version": "3.6.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.debug.core",
+    "version": "3.23.100"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.debug.ui",
+    "version": "3.19.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.debug.ui.launchview",
+    "version": "1.1.900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.e4.core.contexts",
+    "version": "1.13.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.e4.core.di",
+    "version": "1.9.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.e4.core.di.extensions.supplier",
+    "version": "0.17.900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.e4.tools.emf.ui",
+    "version": "4.8.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.e4.ui.bindings",
+    "version": "0.14.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.e4.ui.workbench.addons.swt",
+    "version": "1.5.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.e4.ui.workbench.renderers.swt",
+    "version": "0.16.900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.e4.ui.workbench.swt",
+    "version": "0.17.900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.app",
+    "version": "1.7.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.bidi",
+    "version": "1.5.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.common",
+    "version": "3.20.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.concurrent",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.console",
+    "version": "1.4.1100"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.console.ssh",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.frameworkadmin",
+    "version": "2.3.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.http.jetty",
+    "version": "3.9.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.http.registry",
+    "version": "1.4.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.http.servlet",
+    "version": "1.8.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.jsp.jasper",
+    "version": "1.2.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.jsp.jasper.registry",
+    "version": "1.3.300"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.cocoa.macosx.aarch64",
+    "version": "1.2.1400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.cocoa.macosx.x86_64",
+    "version": "1.2.1400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.gtk.linux.aarch64",
+    "version": "1.2.1500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.gtk.linux.ppc64le",
+    "version": "1.2.1500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.gtk.linux.riscv64",
+    "version": "1.2.1500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.gtk.linux.x86_64",
+    "version": "1.2.1500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.win32.win32.aarch64",
+    "version": "1.2.1400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.launcher.win32.win32.x86_64",
+    "version": "1.2.1400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.metatype",
+    "version": "1.6.900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.artifact.repository",
+    "version": "1.5.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.director",
+    "version": "2.6.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.director.app",
+    "version": "1.3.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.directorywatcher",
+    "version": "1.4.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.discovery",
+    "version": "1.3.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.engine",
+    "version": "2.10.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.extensionlocation",
+    "version": "1.5.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.garbagecollector",
+    "version": "1.3.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.installer",
+    "version": "1.4.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.metadata",
+    "version": "2.9.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.metadata.repository",
+    "version": "1.5.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.operations",
+    "version": "2.7.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.publisher",
+    "version": "1.9.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.publisher.eclipse",
+    "version": "1.6.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.reconciler.dropins",
+    "version": "1.5.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.repository",
+    "version": "2.9.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.repository.tools",
+    "version": "2.4.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.touchpoint.eclipse",
+    "version": "2.4.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.touchpoint.natives",
+    "version": "1.5.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.ui",
+    "version": "2.8.900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.ui.importexport",
+    "version": "1.4.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.updatechecker",
+    "version": "1.4.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.p2.updatesite",
+    "version": "1.3.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.preferences",
+    "version": "3.12.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.region",
+    "version": "1.5.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.registry",
+    "version": "3.12.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.security",
+    "version": "1.4.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.security.ui",
+    "version": "1.4.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.servletbridge",
+    "version": "1.7.300"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.simpleconfigurator",
+    "version": "1.5.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.simpleconfigurator.manipulator",
+    "version": "2.3.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.slf4j",
+    "version": "1.0.100"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.transforms.hook",
+    "version": "1.4.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.transforms.xslt",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.useradmin",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.weaving.caching",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.weaving.caching.j9",
+    "version": "1.3.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.equinox.weaving.hook",
+    "version": "1.4.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.help",
+    "version": "3.10.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.help.base",
+    "version": "4.5.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.help.ui",
+    "version": "4.8.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.help.webapp",
+    "version": "3.12.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.jface",
+    "version": "3.38.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.jface.text",
+    "version": "3.28.100"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.jsch.core",
+    "version": "1.5.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.jsch.ui",
+    "version": "1.5.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.osgi",
+    "version": "3.23.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.osgi.services",
+    "version": "3.12.300"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.platform",
+    "version": "4.37.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.platform.doc.isv",
+    "version": "4.37.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.platform.doc.user",
+    "version": "4.37.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.rcp",
+    "version": "4.37.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.sdk",
+    "version": "4.37.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.search",
+    "version": "3.17.300"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.search.core",
+    "version": "3.16.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt",
+    "version": "3.131.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt.cocoa.macosx.aarch64",
+    "version": "3.131.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt.cocoa.macosx.x86_64",
+    "version": "3.131.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt.gtk.linux.aarch64",
+    "version": "3.131.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt.gtk.linux.ppc64le",
+    "version": "3.131.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt.gtk.linux.riscv64",
+    "version": "3.131.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt.gtk.linux.x86_64",
+    "version": "3.131.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt.svg",
+    "version": "3.130.100"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt.tools",
+    "version": "3.110.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt.tools.spies",
+    "version": "3.109.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt.win32.win32.aarch64",
+    "version": "3.131.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.swt.win32.win32.x86_64",
+    "version": "3.131.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.team.core",
+    "version": "3.10.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.team.genericeditor.diff.extension",
+    "version": "1.2.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.team.ui",
+    "version": "3.11.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.terminal.connector.local",
+    "version": "1.0.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.terminal.connector.process",
+    "version": "1.0.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.terminal.connector.ssh",
+    "version": "1.0.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.terminal.connector.telnet",
+    "version": "1.0.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.terminal.control",
+    "version": "1.0.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.terminal.view.core",
+    "version": "1.0.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.terminal.view.ui",
+    "version": "1.0.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.text",
+    "version": "3.14.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.text.quicksearch",
+    "version": "1.3.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.tips.ide",
+    "version": "0.3.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.tips.ui",
+    "version": "0.3.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui",
+    "version": "3.207.300"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.browser",
+    "version": "3.8.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.cheatsheets",
+    "version": "3.8.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.console",
+    "version": "3.14.400"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.editors",
+    "version": "3.20.100"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.externaltools",
+    "version": "3.6.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.forms",
+    "version": "3.13.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.genericeditor",
+    "version": "1.3.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.ide",
+    "version": "3.22.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.ide.application",
+    "version": "1.5.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.intro",
+    "version": "3.7.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.intro.quicklinks",
+    "version": "1.2.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.intro.universal",
+    "version": "3.5.600"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.navigator",
+    "version": "3.13.200"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.navigator.resources",
+    "version": "3.9.800"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.net",
+    "version": "1.5.500"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.themes",
+    "version": "1.2.2900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.views",
+    "version": "3.12.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.views.log",
+    "version": "1.4.900"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.workbench",
+    "version": "3.136.0"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.ui.workbench.texteditor",
+    "version": "3.19.300"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.unittest.ui",
+    "version": "1.1.700"
+  },
+  {
+    "groupId": "org.eclipse.platform",
+    "artifactId": "org.eclipse.update.configurator",
+    "version": "3.5.800"
+  },
+  {
+    "groupId": "org.eclipse.pde",
+    "artifactId": "org.eclipse.pde.junit.runtime",
+    "version": "3.8.200"
+  },
+  {
+    "groupId": "org.junit.jupiter",
+    "artifactId": "junit-jupiter-api",
+    "version": "5.13.4"
+  },
+  {
+    "groupId": "org.junit.jupiter",
+    "artifactId": "junit-jupiter-engine",
+    "version": "5.13.4"
+  },
+  {
+    "groupId": "org.junit.jupiter",
+    "artifactId": "junit-jupiter-migrationsupport",
+    "version": "5.13.4"
+  },
+  {
+    "groupId": "org.junit.jupiter",
+    "artifactId": "junit-jupiter-params",
+    "version": "5.13.4"
+  },
+  {
+    "groupId": "org.junit.platform",
+    "artifactId": "junit-platform-commons",
+    "version": "1.13.4"
+  },
+  {
+    "groupId": "org.junit.platform",
+    "artifactId": "junit-platform-engine",
+    "version": "1.13.4"
+  },
+  {
+    "groupId": "org.junit.platform",
+    "artifactId": "junit-platform-launcher",
+    "version": "1.13.4"
+  },
+  {
+    "groupId": "org.junit.platform",
+    "artifactId": "junit-platform-runner",
+    "version": "1.13.4"
+  },
+  {
+    "groupId": "org.junit.platform",
+    "artifactId": "junit-platform-suite-api",
+    "version": "1.13.4"
+  },
+  {
+    "groupId": "org.junit.platform",
+    "artifactId": "junit-platform-suite-commons",
+    "version": "1.13.4"
+  },
+  {
+    "groupId": "org.junit.platform",
+    "artifactId": "junit-platform-suite-engine",
+    "version": "1.13.4"
+  },
+  {
+    "groupId": "org.junit.vintage",
+    "artifactId": "junit-vintage-engine",
+    "version": "5.13.4"
   }
 ]
